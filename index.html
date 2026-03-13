@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Álbum de Amor Infinito</title>
+    <style>
+        /* --- ESTILOS BASE Y FONDO --- */
+        body {
+            margin: 0;
+            padding: 10px;
+            /* Fondo con patrón de corazones */
+            background-color: #fce4ec; /* Rosa muy pálido */
+            background-image: 
+                radial-gradient(#f8bbd0 20%, transparent 20%),
+                radial-gradient(#f8bbd0 20%, transparent 20%);
+            background-position: 0 0, 25px 25px;
+            background-size: 50px 50px;
+            
+            /* Fuente manuscrita para subtítulos */
+            font-family: 'Shadows Into Light', 'Pacifico', cursive;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* --- LA CARPETA DE MANILA --- */
+        .folder {
+            background-color: #f3d4a4; /* Color cartón manila */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' viewBox='0 0 4 4'%3E%3Cpath d='M1 3h1v1H1V3zm2-2h1v1H3V1z' fill='%3C%23d3b484' fill-opacity='0.4' %3E%3C/path%3E%3C/svg%3E"); /* Textura de cartón */
+            width: 100%;
+            max-width: 900px;
+            min-height: 95vh;
+            padding: 60px 20px 40px 20px;
+            box-shadow: 15px 15px 30px rgba(0,0,0,0.3);
+            border-radius: 8px;
+            position: relative;
+            border-left: 20px solid #e2c08d; /* Lomo de la carpeta */
+            box-sizing: border-box;
+            overflow: hidden; /* Para que los corazones flotantes no se salgan */
+        }
+
+        /* Pestaña de la carpeta */
+        .folder::before {
+            content: "❤️ CONFIDENCIAL: NUESTRA HISTORIA ❤️";
+            position: absolute;
+            top: -30px;
+            left: 40px;
+            background-color: #f3d4a4;
+            padding: 8px 25px;
+            border-radius: 12px 12px 0 0;
+            font-weight: bold;
+            color: #b71c1c; /* Rojo intenso */
+            font-size: 14px;
+            box-shadow: 2px -3px 8px rgba(0,0,0,0.15);
+            font-family: 'Courier New', Courier, monospace; /* Fuente de máquina */
+        }
+
+        /* Título Principal con Corazones */
+        h1 {
+            text-align: center;
+            color: #b71c1c;
+            font-size: 2.8rem;
+            margin-top: 0;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            font-family: 'Pacifico', cursive;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        h1::before, h1::after {
+            content: " ❤️ ";
+            color: #e91e63;
+        }
+
+        /* --- GALERÍA (Grid Responsivo) --- */
+        .gallery {
+            display: grid;
+            /* En celular 1 col, en tablets 2, en PC 3-4 */
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 50px 30px;
+            justify-items: center;
+            align-items: start;
+        }
+
+        /* --- ESTILO POLAROID --- */
+        .polaroid {
+            background: white;
+            padding: 18px 18px 60px 18px; /* Espacio extra abajo */
+            box-sizing: border-box;
+            box-shadow: 5px 8px 15px rgba(0,0,0,0.2);
+            width: 260px;
+            position: relative;
+            transition: all 0.3s ease-in-out;
+            backface-visibility: hidden;
+            border: 1px solid #f0f0f0;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 240px; /* Altura fija para uniformidad */
+            object-fit: cover;
+            border: 1px solid #eee;
+        }
+
+        /* Subtítulo (Caption) con Fuente Manuscrita */
+        .caption {
+            position: absolute;
+            bottom: 12px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: #4a148c; /* Morado oscuro */
+            font-size: 22px; /* Más grande para la fuente manuscrita */
+            font-weight: normal;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            padding: 0 15px;
+            box-sizing: border-box;
+            font-family: 'Shadows Into Light', cursive;
+        }
+
+        /* --- CINTA ADHESIVA DE CORAZONES (Washi Tape) --- */
+        .washi-tape {
+            position: absolute;
+            background-color: #f8bbd0; /* Rosa base de la cinta */
+            /* Patrón de corazones en la cinta */
+            background-image: 
+                radial-gradient(#e91e63 15%, transparent 15%),
+                radial-gradient(#e91e63 15%, transparent 15%);
+            background-position: 0 0, 10px 10px;
+            background-size: 20px 20px;
+            
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+            z-index: 5;
+            opacity: 0.9; /* Un poco transparente */
+            
+            /* Bordes rasgados (efecto visual) */
+            -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+            mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+        }
+
+        /* Variaciones de la cinta */
+        .washi-top {
+            width: 110px;
+            height: 30px;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+        }
+        .washi-left-corner {
+            width: 30px;
+            height: 90px;
+            top: 20px;
+            left: -12px;
+            transform: rotate(-20deg);
+        }
+        .washi-right-corner {
+            width: 30px;
+            height: 90px;
+            top: 20px;
+            right: -12px;
+            transform: rotate(20deg);
+        }
+        .washi-bottom {
+            width: 110px;
+            height: 30px;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%) rotate(1deg);
+        }
+
+        /* --- EFECTOS DE ROTACIÓN Y HOVER --- */
+        /* Rotaciones más pronunciadas para realismo */
+        .polaroid:nth-child(5n+1) { transform: rotate(4deg); }
+        .polaroid:nth-child(5n+2) { transform: rotate(-3deg); }
+        .polaroid:nth-child(5n+3) { transform: rotate(2deg); }
+        .polaroid:nth-child(5n+4) { transform: rotate(-5deg); }
+        .polaroid:nth-child(5n+5) { transform: rotate(1deg); }
+
+        /* Efecto al pasar el mouse (solo en PC) */
+        @media (hover: hover) {
+            .polaroid:hover {
+                transform: scale(1.08) rotate(0deg) translateY(-10px);
+                z-index: 10;
+                box-shadow: 8px 15px 30px rgba(0,0,0,0.4);
+            }
+        }
+
+        /* --- RESPONSIVIDAD PARA CELULARES --- */
+        @media (max-width: 650px) {
+            body {
+                padding: 5px;
+                background-size: 30px 30px; /* Corazones de fondo más pequeños */
+            }
+            .folder {
+                padding: 50px 10px 30px 10px;
+                border-left: 12px solid #e2c08d;
+            }
+            .folder::before {
+                font-size: 11px;
+                top: -26px;
+                left: 20px;
+                padding: 6px 15px;
+            }
+            h1 { 
+                font-size: 2rem; 
+                margin-bottom: 30px;
+            }
+            .gallery { 
+                gap: 60px 20px; /* Más espacio vertical entre fotos */
+            }
+            .polaroid {
+                width: 90vw; /* Casi todo el ancho de la pantalla */
+                max-width: 280px; /* Pero no más de esto */
+            }
+        }
+
+        /* --- FUENTES DE GOOGLE --- */
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Shadows+Into+Light&display=swap');
+    </style>
+</head>
+<body>
+
+    <div class="folder">
+        <h1>Nuestro Album De Amor</h1>
+
+        <div class="gallery">
+            
+            <div class="polaroid">
+                <div class="washi-tape washi-top"></div> <img src="fotos/WhatsApp Image 2026-03-11 at 2.56.36 PM (1).jpeg" alt="Nuestro inicio">
+                <div class="caption">❤️</div>
+            </div>
+
+            <div class="polaroid">
+                <div class="washi-tape washi-left-corner"></div> <img src="fotos/WhatsApp Image 2026-03-11 at 2.56.36 PM (2).jpeg" alt="Risas">
+                <div class="caption">😍</div>
+            </div>
+
+            <div class="polaroid">
+                <div class="washi-tape washi-right-corner"></div> <img src="fotos/WhatsApp Image 2026-03-11 at 2.56.36 PM.jpeg" alt="Aventura">
+                <div class="caption">✨</div>
+            </div>
+
+            <div class="polaroid">
+                <div class="washi-tape washi-bottom"></div> <img src="fotos/WhatsApp Image 2026-03-11 at 2.56.37 PM (1).jpeg" alt="Abrazo">
+                <div class="caption"></div>
+            </div>
+
+            <div class="polaroid">
+                <div class="washi-tape washi-left-corner"></div>
+                <img src="fotos/WhatsApp Image 2026-03-11 at 2.56.37 PM.jpeg" alt="Beso">
+                <div class="caption"></div>
+            </div>
+
+            
+        </div>
+    </div>
+   <audio id="miMusica" loop>
+  <source src="hlriz.mp3" type="audio/mpeg">
+  Tu navegador no soporta el elemento de audio.
+</audio>
+
+<button id="btnMusica" style="position: fixed; bottom: 20px; right: 20px; z-index: 999;">
+  🎵 Tocar para música
+</button>
+<script src="script.js">
+</script>
+</body>
+</html>
